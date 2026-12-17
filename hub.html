@@ -29,14 +29,18 @@ button{font-family:inherit;cursor:pointer}
 .sheet .b{display:block;width:100%;margin-bottom:7px;padding:11px;text-align:left}
 textarea{width:100%;height:150px;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:9px;padding:9px;font-size:12px;word-break:break-all}
 .note{font-size:12px;color:#8b949e;margin:6px 0 10px;line-height:1.6}
+.sheet .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.sheet .seg .b{display:inline-block;width:auto;margin:0;padding:8px 11px}
+.sheet input[type=number]{width:90px;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:9px;padding:8px;font-size:13px}
+.ck{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
 </style>
 </head>
 <body>
-<div class="top"><h1 id="ttl"></h1><button class="b" id="bMenu">메뉴</button></div>
+<div class="top"><h1 id="ttl"></h1><button class="b on" id="bMix">🎲 혼합 풀이</button><button class="b" id="bMenu">메뉴</button></div>
 <div class="sub" id="sub"></div>
 <div id="app"></div>
 <script>
-const HUB={"title":"CBT 허브","groups":[{"name":"23년도 문제","links":[{"t":"23년 1회 001 - 050","u":"https://puouq87.github.io/23_1_01to50.html"},{"t":"23년 1회 051 - 100","u":"https://puouq87.github.io/23_1_51to100.html"},{"t":"23년 2회 001 - 050","u":"https://puouq87.github.io/23_2_01to50.html"},{"t":"23년 2회 051 - 100","u":"https://puouq87.github.io/23_2_51to100.html"},{"t":"23년 3회 001 - 050","u":"https://puouq87.github.io/23_3_01to50.html"},{"t":"23년 3회 051 - 100","u":"https://puouq87.github.io/23_3_51to100.html"}]},{"name":"24년도 문제","links":[{"t":"24년 1회 001 - 050","u":"https://puouq87.github.io/24_1_01to50.html"},{"t":"24년 1회 051 - 100","u":"https://puouq87.github.io/24_1_51to100.html"},{"t":"24년 2회 001 - 050","u":"https://puouq87.github.io/24_2_01to50.html"},{"t":"24년 2회 051 - 100","u":"https://puouq87.github.io/24_2_51to100.html"},{"t":"24년 3회 001 - 050","u":"https://puouq87.github.io/24_3_01to50.html"},{"t":"24년 3회 051 - 100","u":"https://puouq87.github.io/24_3_51to100.html"}]},{"name":"25년도 문제","links":[{"t":"25년 1회 001 - 050","u":"https://puouq87.github.io/25_1_01to50.html"},{"t":"25년 1회 051 - 100","u":"https://puouq87.github.io/25_1_51to100.html"},{"t":"25년 2회 001 - 050","u":"https://puouq87.github.io/25_2_01to50.html"},{"t":"25년 2회 051 - 100","u":"https://puouq87.github.io/25_2_50to100.html"},{"t":"25년 3회 001 - 050","u":"https://puouq87.github.io/25_3_01to50.html"},{"t":"25년 3회 051 - 100","u":"https://puouq87.github.io/25_3_51to100.html"}]},{"name":"26년도 문제","links":[{"t":"26년 1회 001 - 050","u":"https://puouq87.github.io/26_1_1to50.html"},{"t":"26년 1회 051 - 100","u":"https://puouq87.github.io/26_1_51to100.html"},{"t":"26년 2회 001 - 050","u":"https://puouq87.github.io/26_2_1to50.html"},{"t":"26년 2회 051 - 100","u":"https://puouq87.github.io/26_2_51to100.html"},{"t":"26년 3회 001 - 050","u":"https://puouq87.github.io/26_3_01to50.html"},{"t":"26년 3회 051 - 100","u":"https://puouq87.github.io/26_3_51to100.html"}]},{"name":"파이널","links":[{"t":"~p23","u":"https://puouq87.github.io/final_p23.html"},{"t":"p26~p39","u":"https://puouq87.github.io/final_p26~p39.html"},{"t":"p40~p52","u":"https://puouq87.github.io/final_p40~p52.html"},{"t":"p54~p68","u":"https://puouq87.github.io/final_p54~p68.html"},{"t":"p69~p82","u":"https://puouq87.github.io/final_p69~p82.html"},{"t":"p83~p100","u":"https://puouq87.github.io/final_p83~p100.html"},{"t":"p101~p114","u":"https://puouq87.github.io/final_p101~p114.html"},{"t":"p115~p130","u":"https://puouq87.github.io/final_p115~p130.html"},{"t":"p131~p144","u":"https://puouq87.github.io/final_p131~p144.html"},{"t":"p149~p161","u":"https://puouq87.github.io/final_p149~p161.html"},{"t":"p162~p174","u":"https://puouq87.github.io/final_p162~p174.html"},{"t":"p175~p191","u":"https://puouq87.github.io/final_p175~p191.html"},{"t":"p193~p205","u":"https://puouq87.github.io/final_p193~p205.html"},{"t":"p207~p220","u":"https://puouq87.github.io/final_p207~p220.html"},{"t":"p221~p237","u":"https://puouq87.github.io/final_p221~p237.html"},{"t":"p238~p255","u":"https://puouq87.github.io/final_p238~p255.html"},{"t":"p256~p267","u":"https://puouq87.github.io/final_p256~p267.html"},{"t":"p273~p284","u":"https://puouq87.github.io/final_p273~p284.html"},{"t":"p285~p296","u":"https://puouq87.github.io/final_p285~p296.html"}]}]};
+const HUB={"title":"CBT 허브","groups":[{"name":"23년도 문제","links":[{"t":"23년 1회 001 - 050","u":"https://puouq87.github.io/23_1_01to50.html","n":0},{"t":"23년 1회 051 - 100","u":"https://puouq87.github.io/23_1_51to100.html","n":0},{"t":"23년 2회 001 - 050","u":"https://puouq87.github.io/23_2_01to50.html","n":0},{"t":"23년 2회 051 - 100","u":"https://puouq87.github.io/23_2_51to100.html","n":0},{"t":"23년 3회 001 - 050","u":"https://puouq87.github.io/23_3_01to50.html","n":0},{"t":"23년 3회 051 - 100","u":"https://puouq87.github.io/23_3_51to100.html","n":0}]},{"name":"24년도 문제","links":[{"t":"24년 1회 001 - 050","u":"https://puouq87.github.io/24_1_01to50.html","n":0},{"t":"24년 1회 051 - 100","u":"https://puouq87.github.io/24_1_51to100.html","n":0},{"t":"24년 2회 001 - 050","u":"https://puouq87.github.io/24_2_01to50.html","n":0},{"t":"24년 2회 051 - 100","u":"https://puouq87.github.io/24_2_51to100.html","n":0},{"t":"24년 3회 001 - 050","u":"https://puouq87.github.io/24_3_01to50.html","n":0},{"t":"24년 3회 051 - 100","u":"https://puouq87.github.io/24_3_51to100.html","n":0}]},{"name":"25년도 문제","links":[{"t":"25년 1회 001 - 050","u":"https://puouq87.github.io/25_1_01to50.html","n":0},{"t":"25년 1회 051 - 100","u":"https://puouq87.github.io/25_1_51to100.html","n":0},{"t":"25년 2회 001 - 050","u":"https://puouq87.github.io/25_2_01to50.html","n":0},{"t":"25년 2회 051 - 100","u":"https://puouq87.github.io/25_2_50to100.html","n":0},{"t":"25년 3회 001 - 050","u":"https://puouq87.github.io/25_3_01to50.html","n":0},{"t":"25년 3회 051 - 100","u":"https://puouq87.github.io/25_3_51to100.html","n":0}]},{"name":"26년도 문제","links":[{"t":"26년 1회 001 - 050","u":"https://puouq87.github.io/26_1_1to50.html","n":0},{"t":"26년 1회 051 - 100","u":"https://puouq87.github.io/26_1_51to100.html","n":0},{"t":"26년 2회 001 - 050","u":"https://puouq87.github.io/26_2_1to50.html","n":0},{"t":"26년 2회 051 - 100","u":"https://puouq87.github.io/26_2_51to100.html","n":0},{"t":"26년 3회 001 - 050","u":"https://puouq87.github.io/26_3_01to50.html","n":0},{"t":"26년 3회 051 - 100","u":"https://puouq87.github.io/26_3_51to100.html","n":0}]},{"name":"파이널","links":[{"t":"~p23","u":"https://puouq87.github.io/final_p23.html","n":0},{"t":"p26~p39","u":"https://puouq87.github.io/final_p26~p39.html","n":0},{"t":"p40~p52","u":"https://puouq87.github.io/final_p40~p52.html","n":0},{"t":"p54~p68","u":"https://puouq87.github.io/final_p54~p68.html","n":0},{"t":"p69~p82","u":"https://puouq87.github.io/final_p69~p82.html","n":0},{"t":"p83~p100","u":"https://puouq87.github.io/final_p83~p100.html","n":0},{"t":"p101~p114","u":"https://puouq87.github.io/final_p101~p114.html","n":0},{"t":"p115~p130","u":"https://puouq87.github.io/final_p115~p130.html","n":0},{"t":"p131~p144","u":"https://puouq87.github.io/final_p131~p144.html","n":0},{"t":"p149~p161","u":"https://puouq87.github.io/final_p149~p161.html","n":0},{"t":"p162~p174","u":"https://puouq87.github.io/final_p162~p174.html","n":0},{"t":"p175~p191","u":"https://puouq87.github.io/final_p175~p191.html","n":0},{"t":"p193~p205","u":"https://puouq87.github.io/final_p193~p205.html","n":0},{"t":"p207~p220","u":"https://puouq87.github.io/final_p207~p220.html","n":0},{"t":"p221~p237","u":"https://puouq87.github.io/final_p221~p237.html","n":0},{"t":"p238~p255","u":"https://puouq87.github.io/final_p238~p255.html","n":0},{"t":"p256~p267","u":"https://puouq87.github.io/final_p256~p267.html","n":0},{"t":"p273~p284","u":"https://puouq87.github.io/final_p273~p284.html","n":0},{"t":"p285~p296","u":"https://puouq87.github.io/final_p285~p296.html","n":0}]}]};
 const K='cbtHub.records.v1',BK='cbtHub.lastBackup';
 function load(){try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d&&d.exams)return d}catch(e){}return{exams:{}}}
 function save(d){try{localStorage.setItem(K,JSON.stringify(d));return true}catch(e){return false}}
@@ -45,8 +49,8 @@ function enc(o){return'CBTREC1:'+btoa(unescape(encodeURIComponent(JSON.stringify
 function dec(t){t=String(t||'').replace(/\s+/g,'');if(t.indexOf('CBTREC1:')!==0)return null;try{return JSON.parse(decodeURIComponent(escape(atob(t.slice(8)))))}catch(e){return null}}
 function clean(d){
   if(!d||typeof d.exams!=='object')return null;const o={exams:{}};
-  Object.keys(d.exams).forEach(function(id){const s=d.exams[id]||{},e={attempts:s.attempts|0,total:s.total|0,last:+s.last||0,lastScore:s.lastScore|0,best:s.best|0,wrong:{}};
-    Object.keys(s.wrong||{}).forEach(function(q){const n=s.wrong[q]|0;if(n>0)e.wrong[q]=n});o.exams[id]=e});
+  Object.keys(d.exams).forEach(function(id){const s=d.exams[id]||{},e={attempts:s.attempts|0,total:s.total|0,last:+s.last||0,lastScore:s.lastScore|0,best:s.best|0,wrong:{},seen:{}};
+    Object.keys(s.wrong||{}).forEach(function(q){const n=s.wrong[q]|0;if(n>0)e.wrong[q]=n});Object.keys(s.seen||{}).forEach(function(q){const n=s.seen[q]|0;if(n>0)e.seen[q]=n});o.exams[id]=e});
   return o;
 }
 function h(t,a,c){const e=document.createElement(t);for(const k in(a||{})){if(k==='on')for(const v in a.on)e.addEventListener(v,a.on[v]);else if(k==='cls')e.className=a[k];else e.setAttribute(k,a[k])}[].concat(c==null?[]:c).forEach(function(x){e.append(x)});return e}
@@ -96,6 +100,99 @@ function textIn(){
     if(!confirm('시험 '+Object.keys(d.exams).length+'개의 기록으로 바꿀까요?\n현재 기록은 사라져요.'))return;
     save(d);ov.remove();render()}}},'적용')]);
 }
+// ---- 혼합 풀이 ----
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function rangeLinks(sel){const o=[];HUB.groups.forEach(function(g,gi){if(!sel||sel[gi])g.links.forEach(function(k){const u=safeUrl(k.u);if(u)o.push({t:k.t||idOf(u),u:u,id:idOf(u),n:k.n|0})})});return o}
+function wrongCands(links){
+  const R=load().exams,c=[];
+  links.forEach(function(k){const e=R[k.id];if(!e||!e.wrong)return;
+    Object.keys(e.wrong).forEach(function(u){const w=e.wrong[u]|0;if(w<1)return;const s=Math.max(((e.seen&&e.seen[u])|0)||(e.attempts|0),w);c.push({k:k,u:u,w:w,s:s,r:w/s})})});
+  return c;
+}
+function parseQS(t){
+  const a=t.indexOf('const QS=');if(a<0)return null;
+  const e=t.indexOf('\nconst title=',a);if(e<0)return null;
+  let x=t.slice(a+9,e).trim();if(x.endsWith(';'))x=x.slice(0,-1);
+  try{return{qs:JSON.parse(x),mix:t.indexOf('cbtMixV1')>=0}}catch(err){return null}
+}
+function fetchExams(links,prog){
+  const res={};let n=0;
+  return Promise.all(links.map(function(k){
+    return fetch(k.u).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){const p=parseQS(t);if(p)res[k.id]=p}).catch(function(){}).then(function(){prog(++n,links.length)});
+  })).then(function(){return res});
+}
+function mk(q,k){return{text:q.text,opts:q.opts,answer:q.answer,exp:q.exp||'',img:q.img||null,expImg:q.expImg||null,uid:q.uid||q.id,src:k.id,srcT:k.t}}
+function findRunner(res){
+  const all=rangeLinks(null),have=all.filter(function(k){return res[k.id]&&res[k.id].mix});
+  if(have.length)return Promise.resolve(have[0]);
+  const rest=all.filter(function(k){return!res[k.id]});
+  function next(i){if(i>=rest.length)return Promise.resolve(null);
+    return fetch(rest[i].u).then(function(r){return r.text()}).then(function(t){return t.indexOf('cbtMixV1')>=0?rest[i]:next(i+1)}).catch(function(){return next(i+1)})}
+  return next(0);
+}
+function runMix(o,say){
+  const links=rangeLinks(o.sel);
+  if(!links.length){alert('범위를 하나 이상 선택해 주세요.');return Promise.resolve(false)}
+  const N=Math.max(1,Math.min(o.count|0||50,500)),prog=function(a,b){say('문제를 불러오는 중… '+a+'/'+b)};
+  let need,pick;
+  if(o.mode==='rand'){
+    if(links.every(function(k){return k.n>0})){
+      const total=links.reduce(function(s,k){return s+k.n},0),all=[];
+      for(let i=0;i<total;i++)all.push(i);
+      const chosen=shuffle(all).slice(0,N).sort(function(a,b){return a-b}),per={};
+      links.forEach(function(k){per[k.id]=[]});
+      let ci=0,base=0;
+      chosen.forEach(function(p){while(ci<links.length-1&&p>=base+links[ci].n){base+=links[ci].n;ci++}per[links[ci].id].push(p-base)});
+      need=links.filter(function(k){return per[k.id].length});
+      pick=function(res){
+        const items=[],used={};
+        need.forEach(function(k){const p=res[k.id];if(!p)return;per[k.id].forEach(function(i){const q=p.qs[i];if(q){items.push(mk(q,k));used[k.id+':'+i]=1}})});
+        if(items.length<N){const rest=[];links.forEach(function(k){const p=res[k.id];if(p)p.qs.forEach(function(q,i){if(!used[k.id+':'+i])rest.push(mk(q,k))})});items.push.apply(items,shuffle(rest).slice(0,N-items.length))}
+        return items};
+    }else{
+      need=links;
+      pick=function(res){const pool=[];links.forEach(function(k){const p=res[k.id];if(p)p.qs.forEach(function(q){pool.push(mk(q,k))})});return shuffle(pool).slice(0,N)};
+    }
+  }else{
+    const cs=shuffle(wrongCands(links));
+    if(!cs.length){alert('아직 틀린 문제 기록이 없어요. 문제를 풀고 제출하면 기록이 쌓여요.');return Promise.resolve(false)}
+    cs.sort(function(a,b){return o.mode==='freq'?(b.w-a.w||b.r-a.r):(b.r-a.r||b.w-a.w||b.s-a.s)});
+    const seen={};need=[];
+    cs.forEach(function(c){if(!seen[c.k.id]){seen[c.k.id]=1;need.push(c.k)}});
+    pick=function(res){const items=[];for(let i=0;i<cs.length&&items.length<N;i++){const c=cs[i],p=res[c.k.id];if(!p)continue;const q=p.qs.find(function(x){return String(x.uid||x.id)===c.u});if(q)items.push(mk(q,c.k))}return items};
+  }
+  return fetchExams(need,prog).then(function(res){
+    const items=pick(res);
+    if(!items.length){alert('문제를 불러오지 못했어요. 인터넷 연결과 시험 주소를 확인해 주세요.');return false}
+    if(items.length<N&&!confirm('조건에 맞는 문제가 '+items.length+'개뿐이에요.\n'+items.length+'문제로 시작할까요?'))return false;
+    return findRunner(res).then(function(rk){
+      if(!rk){alert('혼합 풀이를 실행할 수 있는 시험 파일이 없어요.\nCBT 편집기(새 버전)로 시험 파일을 다시 생성해서 올려 주세요.');return false}
+      const label='혼합 풀이 · '+({rand:'무작위',freq:'자주 틀리는 문제',rate:'오답률 높은 문제'})[o.mode]+' '+items.length+'문제';
+      try{sessionStorage.setItem('cbtHub.mix',JSON.stringify({title:label,hub:location.href.split('#')[0].split('?')[0],items:shuffle(items)}))}
+      catch(e){alert('문제가 너무 커서 시작할 수 없어요. 문제 수를 줄여 주세요.');return false}
+      location.href=rk.u+(rk.u.indexOf('?')<0?'?':'&')+'mix=1';return true;
+    });
+  });
+}
+function mixSheet(){
+  const sel=HUB.groups.map(function(){return true}),o={sel:sel,mode:'rand',count:50};
+  const info=h('div',{cls:'note'}),stat=h('div',{cls:'note'});let go;
+  const modes=[['rand','🎲 무작위'],['freq','🔥 자주 틀리는 문제'],['rate','📉 오답률 높은 문제']];
+  const desc={rand:'선택한 범위의 모든 문제에서 무작위로 뽑아요.',freq:'틀린 횟수가 많은 문제부터 뽑아요.',rate:'오답률(틀린 횟수 ÷ 풀이한 횟수)이 높은 문제부터 뽑아요.'};
+  const mbtn=modes.map(function(m){return h('button',{cls:'b'+(m[0]===o.mode?' on':''),on:{click:function(){o.mode=m[0];mbtn.forEach(function(b,i){b.className='b'+(modes[i][0]===o.mode?' on':'')});refresh()}}},m[1])});
+  const num=h('input',{type:'number',min:'1',max:'500',value:'50',on:{input:function(e){o.count=+e.target.value||0}}});
+  const cbtn=[50,100].map(function(n){return h('button',{cls:'b',on:{click:function(){num.value=n;o.count=n}}},n+'문제')});
+  const checks=HUB.groups.map(function(g,gi){return h('label',{cls:'ck'},[h('input',{type:'checkbox',checked:'checked',on:{change:function(e){sel[gi]=e.target.checked;refresh()}}}),g.name+' ('+g.links.length+'개 시험)'])});
+  function refresh(){
+    info.textContent=desc[o.mode];
+    if(o.mode==='rand'){const t=rangeLinks(sel).reduce(function(s,k){return s+k.n},0);stat.textContent=t?'범위 안 문제 약 '+t+'개':''}
+    else stat.textContent='오답 기록이 있는 문제: '+wrongCands(rangeLinks(sel)).length+'개';
+  }
+  go=h('button',{cls:'b on',on:{click:function(){go.disabled=true;runMix(o,function(m){stat.textContent=m}).then(function(ok){if(!ok){go.disabled=false;refresh()}})}}},'시작');
+  sheet('혼합 풀이',[h('div',{cls:'note'},'범위'),h('div',0,checks),h('div',{cls:'note'},'출제 방식'),h('div',{cls:'seg'},mbtn),info,h('div',{cls:'note'},'문제 수'),h('div',{cls:'seg'},cbtn.concat([num])),stat,go]);
+  refresh();
+}
+document.getElementById('bMix').onclick=mixSheet;
 document.getElementById('bMenu').onclick=function(){
   let ov;const go=function(f){return function(){ov.remove();f()}};
   ov=sheet('메뉴',[
